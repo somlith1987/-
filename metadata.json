@@ -1,0 +1,7 @@
+{
+  "name": "Lao Work Permit System",
+  "description": "A comprehensive work permit issuance and card printing system for foreign workers with AI-powered passport scanning.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

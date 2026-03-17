@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "Worker": {
+      "title": "Worker",
+      "description": "Foreign worker registration data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "passportNumber": { "type": "string" },
+        "nationality": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "birthProvince": { "type": "string" },
+        "occupation": { "type": "string" },
+        "employer": { "type": "string" },
+        "position": { "type": "string" },
+        "workPlace": { "type": "string" },
+        "district": { "type": "string" },
+        "issueDate": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Expired", "Pending"] },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Unpaid"] },
+        "paymentProofUrl": { "type": "string" },
+        "paidOfficialFee": { "type": "number" },
+        "paidServiceFee": { "type": "number" },
+        "lessorName": { "type": "string" },
+        "lessorPhone": { "type": "string" },
+        "lastPrintedBy": { "type": "string" },
+        "lastPrintedDate": { "type": "string" },
+        "registeredBy": { "type": "string" },
+        "registeredDate": { "type": "string" },
+        "lastUpdatedBy": { "type": "string" },
+        "lastUpdatedDate": { "type": "string" }
+      },
+      "required": ["fullName", "gender", "nationality", "employer", "status"]
+    },
+    "Employer": {
+      "title": "Employer",
+      "description": "Employer/Company data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyName": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "totalWorkers": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] }
+      },
+      "required": ["companyName", "status"]
+    },
+    "PrintLog": {
+      "title": "PrintLog",
+      "description": "Audit log for card printing actions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workerId": { "type": "string" },
+        "workerName": { "type": "string" },
+        "workerGender": { "type": "string", "enum": ["Male", "Female"] },
+        "workerNationality": { "type": "string" },
+        "technicianName": { "type": "string" },
+        "technicianRole": { "type": "string" },
+        "stationName": { "type": "string" },
+        "printDate": { "type": "string" },
+        "cardSize": { "type": "string" },
+        "action": { "type": "string", "enum": ["Print", "Download", "Reprint"] },
+        "auditStatus": { "type": "string", "enum": ["Pending", "Passed", "Rejected"] },
+        "auditNote": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "officialFee": { "type": "number" },
+        "serviceFee": { "type": "number" },
+        "totalAmount": { "type": "number" }
+      },
+      "required": ["workerId", "technicianName", "printDate", "action"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["PRINT", "UPDATE", "DELETE", "SYSTEM"] },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "relatedId": { "type": "string" }
+      },
+      "required": ["type", "message", "timestamp", "isRead"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Global system configuration",
+      "type": "object",
+      "properties": {
+        "nationalEmblemUrl": { "type": "string" },
+        "watermarkUrl": { "type": "string" },
+        "signatureUrl": { "type": "string" },
+        "cardHeaderTitle": { "type": "string" },
+        "cardHeaderSubtitle": { "type": "string" },
+        "autoBackupEnabled": { "type": "boolean" }
+      }
+    },
+    "User": {
+      "title": "User",
+      "description": "System user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["Technician", "HeadOfSector", "Committee"] },
+        "position": { "type": "string" },
+        "avatar": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Pending", "Disabled"] }
+      },
+      "required": ["email", "name", "role", "status"]
+    }
+  },
+  "firestore": {
+    "workers": {
+      "schema": "Worker",
+      "description": "Collection of foreign workers"
+    },
+    "employers": {
+      "schema": "Employer",
+      "description": "Collection of employers"
+    },
+    "printLogs": {
+      "schema": "PrintLog",
+      "description": "Audit logs for printing activities"
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "System-wide notifications"
+    },
+    "systemSettings": {
+      "schema": "SystemSettings",
+      "description": "Global settings (usually a single document 'global')"
+    },
+    "users": {
+      "schema": "User",
+      "description": "System users mapped by UID"
+    }
+  }
+}
